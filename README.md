@@ -260,17 +260,12 @@
     <div class="footer">🌹 Made with HTML + SVG — upload as <b>index.html</b> to GitHub Pages</div>
   </div>
   
-  <audio id="bgm" loop preload="auto">
+<!-- 🎵 NHẠC NỀN -->
+<audio id="bgm" loop preload="auto">
   <source src="music.mp3" type="audio/mpeg">
 </audio>
-<script>
-  const bgm = document.getElementById("bgm");
 
-  document.addEventListener("click", () => {
-    bgm.volume = 0.5; // chỉnh âm lượng
-    bgm.play().catch(err => console.log(err));
-  }, { once: true });
-</script>
+<!-- 🔊 NÚT BẬT / TẮT NHẠC -->
 <button id="musicBtn"
 style="
 position:fixed;
@@ -283,6 +278,33 @@ background:white;
 cursor:pointer;
 font-weight:bold;
 z-index:999">
+🔊 Nhạc
+</button>
+
+<script>
+  const bgm = document.getElementById("bgm");
+  const btn = document.getElementById("musicBtn");
+
+  // Click bất kỳ đâu → cho phép phát nhạc (1 lần)
+  document.addEventListener("click", () => {
+    if (bgm.paused) {
+      bgm.volume = 0.5;
+      bgm.play().catch(() => {});
+    }
+  }, { once: true });
+
+  // Nút bật / tắt nhạc
+  btn.onclick = () => {
+    if (bgm.paused) {
+      bgm.volume = 0.5;
+      bgm.play();
+      btn.textContent = "🔇 Tắt nhạc";
+    } else {
+      bgm.pause();
+      btn.textContent = "🔊 Nhạc";
+    }
+  };
+</script>
 🔊 Nhạc
 </body>
 </html>
